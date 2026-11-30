@@ -7,6 +7,7 @@ import AnythingElse from '../../components/AnythingElse';
 // Assuming you have your Sanity client and get function here (adjust path as needed)
 
 import { getFAQPageData } from '../../lib/queries';
+import renderPreTitle from '../../utils/renderPreTitle';
 const initialData = {
 	heroSection: {
 		mainHeadline: 'Loading FAQs...',
@@ -241,11 +242,27 @@ function FAQ() {
 							{mainHeadline || 'Frequently Asked Questions...'}
 						</p>
 						<p className="max-w-[958px] justify-start text-white text-[15px] lg:text-[25px] font-medium font-['Montserrat'] leading-[22.135px] lg:leading-[41px]">
-							Kiddos takes the guesswork out of summer.{' '}
-							<br className='lg:block hidden' />
-							From what to pack to who’s watching your camper, we’ve got you
-							covered with answers that are clear, caring, and full of peace of
-							mind. It’s the same thoughtful touch we bring to every camp day.
+							{description && !/frequently asked questions load/i.test(description) ? (
+								description.split('\n').map((line, i, arr) => (
+									<span key={i}>
+										{renderPreTitle(line)}
+										{i < arr.length - 1 && (
+											<>
+												{' '}
+												<br className='lg:block hidden' />
+											</>
+										)}
+									</span>
+								))
+							) : (
+								<>
+									Kiddos takes the guesswork out of summer.{' '}
+									<br className='lg:block hidden' />
+									From what to pack to who’s watching your camper, we’ve got you
+									covered with answers that are clear, caring, and full of peace of
+									mind. It’s the same thoughtful touch we bring to every camp day.
+								</>
+							)}
 							<br />
 							<br />
 							<br />

@@ -3,14 +3,48 @@ import { chevDown } from '../assets/icons';
 import Logo from '../assets/logo.svg';
 import ELC from '../assets/ELC.svg';
 import KAS from '../assets/KAS.svg';
-import MenuBurger from './MenuBurger';
+import MenuBurger from './MenuBurger'
+import { useCms } from '../lib/useCms';
 import { useState } from 'react';
 import { FaChevronRight, FaClosedCaptioning, FaXing } from 'react-icons/fa';
 import { FaChevronDown } from 'react-icons/fa6'; // fallback if chevDown isn't SVG
 import { useEffect } from 'react';
 import { handleScroll } from '../utils/FadeEffect';
 import { useLocation } from 'react-router-dom';
+const NAV_QUERY = `*[_type == "navigation"][0]{ home, aboutUs, campDetails, faq, enroll, contact, brands }`;
+const NAV_DEFAULT = {
+	home: { label: 'HOME', link: '' },
+	aboutUs: { label: 'ABOUT US', items: [{ name: 'THE KIDDOS WAY', link: 'values' }, { name: 'OUR TEAM', link: 'team' }] },
+	campDetails: { label: 'CAMP DETAILS', items: [{ name: 'SCHEDULE & ACTIVITIES', link: 'schedule' }, { name: 'RATES & ENROLLMENT', link: 'pricing' }, { name: 'PARENT & GUARDIAN INFO', link: 'policies' }] },
+	faq: { label: 'FAQ’S', link: 'faq' },
+	enroll: { text: 'ENROLL', url: 'https://kiddosatlanta.reg.eleyo.com/child-care/1/kiddos-summer' },
+	contact: { text: 'CONTACT US', url: 'contact' },
+	brands: [
+		{ label: 'KIDDOS SUMMER CAMP', link: 'https://Kiddossummercamp.com' },
+		{ label: 'KIDDOS EARLY LEARNING CENTER', link: 'https://Kiddoselc.com' },
+		{ label: 'KIDDOS AFTER SCHOOL', link: 'https://kiddosatlanta.com/after-school-programs' },
+	],
+};
+const BRAND_IMGS = [Logo, ELC, KAS];
+/** "KIDDOS EARLY LEARNING CENTER" → ["KIDDOS", "EARLY LEARNING", "CENTER"]: first word alone, then pairs. */
+function brandLines(label) {
+	const w = String(label || '').split(' ');
+	const lines = [w[0]];
+	for (let i = 1; i < w.length; i += 2) lines.push(w.slice(i, i + 2).join(' '));
+	return lines.filter(Boolean);
+}
+/** Merge the CMS navigation over the defaults (any field left empty in the Studio keeps the default). */
+function mergeNav(cms) {
+	const n = cms || {};
+	const sub = (k) => ({ ...NAV_DEFAULT[k], ...Object.fromEntries(Object.entries(n[k] || {}).filter(([, v]) => v && (!Array.isArray(v) || v.length))) });
+	return {
+		home: sub('home'), aboutUs: sub('aboutUs'), campDetails: sub('campDetails'), faq: sub('faq'), enroll: sub('enroll'), contact: sub('contact'),
+		brands: NAV_DEFAULT.brands.map((b, i) => ({ ...b, ...Object.fromEntries(Object.entries(n.brands?.[i] || {}).filter(([, v]) => v)), img: BRAND_IMGS[i] })),
+	};
+}
+
 function Nav() {
+	const nav = mergeNav(useCms(NAV_QUERY));
 	const [collapsed, setCollapsed] = useState(false);
 	const [openDropdown, setOpenDropdown] = useState(null);
 	const [collapsed2, setCollapsed2] = useState(false);
@@ -143,23 +177,7 @@ function Nav() {
 						{/* DROPDOWN MENU (DESKTOP) */}
 						<div className='lg:block hidden'>
 							<div className='absolute right-0 top-full hidden group-hover:flex flex-col bg-[#043679] w-[90%] shadow-lg rounded-b-lg'>
-								{[
-									{
-										img: Logo,
-										label: 'KIDDOS SUMMER CAMP',
-										link: 'https://Kiddossummercamp.com',
-									},
-									{
-										img: ELC,
-										label: 'KIDDOS EARLY LEARNING CENTER',
-										link: 'https://Kiddoselc.com',
-									},
-									{
-										img: KAS,
-										label: 'KIDDOS AFTER SCHOOL',
-										link: 'https://kiddosatlanta.com/after-school-programs',
-									},
-								].map((item, i) => (
+								{nav.brands.map((item, i) => (
 									<Link
 										to={item.link}
 										key={i}
@@ -191,35 +209,21 @@ function Nav() {
 				{/* DESKTOP NAV LINKS */}
 				<div className='pr-[28px] hidden lg:flex space-x-[68px]'>
 					<div className='flex space-x-[56px]'>
-						<Link to={''}>
+						<Link to={nav.home.link || ''}>
 							<div className="min-w-[53.16px] text-white text-xs font-bold font-['League_Spartan'] leading-[37.18px] tracking-[2.0926px]">
-								HOME
+								{nav.home.label}
 							</div>
 						</Link>
 
 						{/* ABOUT US DROPDOWN */}
 						<div className='relative group flex items-center space-x-[10px] text-white text-xs font-bold font-["League_Spartan"] leading-[37.18px] tracking-[2.0926px] cursor-pointer'>
-							<Link>ABOUT US</Link>
+							<Link>{nav.aboutUs.label}</Link>
 							<div className='transform transition-transform duration-100 group-hover:rotate-180'>
 								{chevDown || <FaChevronDown />}
 							</div>
 							<div className='absolute -left-1/2 top-full hidden group-hover:flex flex-col bg-[#043679] w-[240px] shadow-lg rounded-b-lg overflow-hidden'>
 								<div className='w-full bg-[#004AAD] h-[23px]'></div>
-								{[
-									{
-										name: 'THE KIDDOS WAY',
-										link: 'values',
-									},
-									{
-										name: 'OUR TEAM',
-										link: 'team',
-									},
-
-									// {
-									// 	name: 'CAREERS',
-									// 	link: 'careers',
-									// },
-								].map((t, i) => (
+								{nav.aboutUs.items.map((t, i) => (
 									<Link
 										key={i}
 										to={t.link}
@@ -235,17 +239,13 @@ function Nav() {
 
 						{/* CAMP DETAILS DROPDOWN */}
 						<div className='relative group flex items-center space-x-[10px] text-white text-xs font-bold font-["League_Spartan"] leading-[37.18px] tracking-[2.0926px] cursor-pointer'>
-							<Link>CAMP DETAILS</Link>
+							<Link>{nav.campDetails.label}</Link>
 							<div className='transform transition-transform duration-100 group-hover:rotate-180'>
 								{chevDown || <FaChevronDown />}
 							</div>
 							<div className='absolute -left-1/2 top-full hidden group-hover:flex flex-col bg-[#043679] w-[270px] shadow-lg rounded-b-lg overflow-hidden'>
 								<div className='w-full bg-[#004AAD] h-[23px]'></div>
-								{[
-									{ name: 'SCHEDULE & ACTIVITIES', link: 'schedule' },
-									{ name: 'RATES & ENROLLMENT', link: 'pricing' },
-									{ name: 'PARENT & GUARDIAN INFO', link: 'policies' },
-								].map((t, i) => (
+								{nav.campDetails.items.map((t, i) => (
 									<Link
 										key={i}
 										to={t.link}
@@ -260,9 +260,9 @@ function Nav() {
 						</div>
 
 						{/* FAQ */}
-						<Link to={'faq'}>
+						<Link to={nav.faq.link}>
 							<div className="min-w-[53.16px] text-white text-xs font-bold font-['League_Spartan'] leading-[37.18px] tracking-[2.0926px]">
-								FAQ’S
+								{nav.faq.label}
 							</div>
 						</Link>
 					</div>
@@ -272,14 +272,14 @@ function Nav() {
 						<Link
 							target='_blank'
 							rel='noopener noreferrer'
-							to='https://kiddosatlanta.reg.eleyo.com/child-care/1/kiddos-summer'
-							className='w-[101.95px]  text-[#004aad] flex items-center justify-center text-[11.99px] font-bold font-["League_Spartan"] leading-[37.18px] tracking-[2.093px]  bg-[#f8ea2b] rounded-lg'>
-							ENROLL
+							to={nav.enroll.url}
+							className='min-w-[101.95px] px-3  text-[#004aad] flex items-center justify-center text-[11.99px] font-bold font-["League_Spartan"] leading-[37.18px] tracking-[2.093px]  bg-[#f8ea2b] rounded-lg'>
+							{nav.enroll.text}
 						</Link>
 						<Link
-							to={'contact'}
+							to={nav.contact.url}
 							className='min-w-[140px]  text-[#004aad] flex items-center justify-center text-[11.99px] font-bold font-["League_Spartan"] leading-[37.18px] tracking-[2.093px]  bg-[#f8ea2b] rounded-lg'>
-							CONTACT US
+							{nav.contact.text}
 						</Link>
 					</div>
 				</div>
@@ -308,11 +308,11 @@ function Nav() {
 								: 'opacity-0 pointer-events-none -z-10'
 						}`}>
 						<Link
-							to={''}
+							to={nav.home.link || ''}
 							onClick={() => setCollapsed(false)}
 							className='p-[45px] border-b-[0.5px] border-opacity-25 border-b-blue-50 bg-[#043069] w-full'>
 							<div className=" justify-start text-white text-lg font-extrabold font-['League_Spartan'] leading-5 tracking-[3.01px]">
-								HOME
+								{nav.home.label}
 							</div>
 						</Link>
 
@@ -325,7 +325,7 @@ function Nav() {
 								}>
 								<span className=" justify-start text-white text-lg font-extrabold font-['League_Spartan'] leading-5 tracking-[3.01px]">
 									{' '}
-									CAMP DETAILS{' '}
+									{nav.campDetails.label}{' '}
 								</span>
 								<span
 									className={`transform transition-transform duration-200 ${
@@ -337,39 +337,20 @@ function Nav() {
 
 							{openDropdown === 'camp' && (
 								<div className='flex flex-col bg-[#043679]'>
-									<Link
-										to='schedule'
-										onClick={() => setCollapsed(false)}
-										className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
-										<div className='w-full flex justify-between'>
-											<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
-												SCHEDULE & ACTIVITIES
+									{nav.campDetails.items.map((t, i) => (
+										<Link
+											key={i}
+											to={t.link}
+											onClick={() => setCollapsed(false)}
+											className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
+											<div className='w-full flex justify-between'>
+												<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
+													{t.name}
+												</div>
+												<FaChevronRight></FaChevronRight>
 											</div>
-											<FaChevronRight></FaChevronRight>
-										</div>
-									</Link>
-									<Link
-										to={'pricing'}
-										onClick={() => setCollapsed(false)}
-										className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
-										<div className='w-full flex justify-between'>
-											<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
-												RATES & ENROLLMENT
-											</div>
-											<FaChevronRight></FaChevronRight>
-										</div>
-									</Link>
-									<Link
-										to={'policies'}
-										onClick={() => setCollapsed(false)}
-										className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
-										<div className='w-full flex justify-between'>
-											<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
-												PARENT & GUARDIAN INFO
-											</div>
-											<FaChevronRight></FaChevronRight>
-										</div>
-									</Link>
+										</Link>
+									))}
 								</div>
 							)}
 						</div>
@@ -383,7 +364,7 @@ function Nav() {
 								}>
 								<span className=" justify-start text-white text-lg font-extrabold font-['League_Spartan'] leading-5 tracking-[3.01px]">
 									{' '}
-									ABOUT US{' '}
+									{nav.aboutUs.label}{' '}
 								</span>
 								<span
 									className={`transform transition-transform duration-200 ${
@@ -395,28 +376,20 @@ function Nav() {
 
 							{openDropdown === 'about' && (
 								<div className='flex flex-col bg-[#043679]'>
-									<Link
-										to={'values'}
-										onClick={() => setCollapsed(false)}
-										className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
-										<div className='w-full flex justify-between'>
-											<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
-												THE KIDDOS WAY
+									{nav.aboutUs.items.map((t, i) => (
+										<Link
+											key={i}
+											to={t.link}
+											onClick={() => setCollapsed(false)}
+											className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
+											<div className='w-full flex justify-between'>
+												<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
+													{t.name}
+												</div>
+												<FaChevronRight></FaChevronRight>
 											</div>
-											<FaChevronRight></FaChevronRight>
-										</div>
-									</Link>
-									<Link
-										to={'team'}
-										onClick={() => setCollapsed(false)}
-										className='ml-[41px] hover:ml-[30px] pl-[10px] pr-[41px] py-[22px]  hover:bg-[#F8EA2B]  hover:text-[#004AAD]'>
-										<div className='w-full flex justify-between'>
-											<div className="max-w-[339.78px] justify-start  text-lg font-normal font-['League_Spartan'] leading-5 tracking-[3.01px]">
-												OUR TEAM
-											</div>
-											<FaChevronRight></FaChevronRight>
-										</div>
-									</Link>
+										</Link>
+									))}
 
 									{/* <Link
 										to='careers'
@@ -431,11 +404,11 @@ function Nav() {
 						</div>
 
 						<Link
-							to={'faq'}
+							to={nav.faq.link}
 							onClick={() => setCollapsed(false)}
 							className='p-[45px] border-b-[0.5px] border-opacity-25 border-b-blue-50 bg-[#043069] w-full'>
 							<div className=" justify-start text-white text-lg font-extrabold font-['League_Spartan'] leading-5 tracking-[3.01px]">
-								FAQ’s
+								{nav.faq.label}
 							</div>
 						</Link>
 
@@ -443,15 +416,15 @@ function Nav() {
 							<Link
 								target='_blank'
 								rel='noopener noreferrer'
-								to='https://kiddosatlanta.reg.eleyo.com/child-care/1/kiddos-summer'
+								to={nav.enroll.url}
 								className='w-full flex font-["League_Spartan"] tracking-[3.232px] text-[18.525px] justify-center items-center bg-[#F8EA2B] text-[#004AAD] font-bold h-[49.4px] rounded-[6px]'>
-								ENROLL
+								{nav.enroll.text}
 							</Link>
 							<div className='w-full flex font-["League_Spartan"]  tracking-[3.232px] text-[18.525px] justify-center items-center bg-[#F8EA2B] text-[#004AAD] font-bold h-[49.4px] rounded-[6px]'>
 								<Link
-									to={'contact'}
+									to={nav.contact.url}
 									onClick={() => setCollapsed(false)}>
-									CONTACT US
+									{nav.contact.text}
 								</Link>
 							</div>
 						</div>
@@ -466,39 +439,7 @@ function Nav() {
 								: 'opacity-0 pointer-events-none -z-10'
 						}`}>
 						<div className=' right-0 top-full  group-hover:flex flex-col bg-[#05306A] w-full  rounded-b-lg'>
-							{[
-								{
-									img: Logo,
-									label: (
-										<>
-											KIDDOS <br />
-											SUMMER CAMP
-										</>
-									),
-									link: 'https://Kiddossummercamp.com',
-								},
-								{
-									img: ELC,
-									label: (
-										<>
-											KIDDOS <br />
-											EARLY LEARNING <br />
-											CENTER
-										</>
-									),
-									link: 'https://Kiddoselc.com',
-								},
-								{
-									img: KAS,
-									label: (
-										<>
-											KIDDOS <br />
-											AFTER SCHOOL
-										</>
-									),
-									link: 'https://kiddosatlanta.com/after-school-programs',
-								},
-							].map((item, i) => (
+							{nav.brands.map((item, i) => (
 								<Link
 									key={i}
 									target='_blank'
@@ -512,7 +453,12 @@ function Nav() {
 											className='w-[72px]'
 										/>
 										<div className="text-[17.277px] leading-[20.1px] font-extrabold font-['League_Spartan']  tracking-[3px]">
-											{item.label}
+											{brandLines(item.label).map((line, j) => (
+												<span key={j}>
+													{line}
+													<br />
+												</span>
+											))}
 										</div>
 									</div>
 									<FaChevronRight className='transition-colors' />

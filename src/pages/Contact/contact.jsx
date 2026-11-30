@@ -7,13 +7,12 @@ import AnythingElse from '../../components/AnythingElse';
 import emailjs from 'emailjs-com';
 import { Link } from 'react-router-dom';
 import { getContactPageData } from '../../lib/queries';
+import renderPreTitle from '../../utils/renderPreTitle';
 function Contact() {
 	const [contactData, setContactData] = useState(null);
 	const [isOpen, setIsOpen] = useState(false);
 	const [status, setStatus] = useState('');
-	const [selectedOption, setSelectedOption] = useState(
-		'Choose from the list....'
-	);
+	const [selectedOption, setSelectedOption] = useState('');
 	const [formData, setFormData] = useState({
 		fullName: '',
 		email: '',
@@ -22,13 +21,16 @@ function Contact() {
 	});
 	const [errors, setErrors] = useState({});
 
-	const options = [
+	const DEFAULT_OPTIONS = [
 		'General Inquiry',
 		'Partnership / Collaboration',
 		'Enrollment Questions',
 		'Feedback / Complaints',
 		'Other',
 	];
+	const F = contactData?.form || {};
+	const options = F.categories?.length ? F.categories : DEFAULT_OPTIONS;
+	const PLACEHOLDER = F.placeholder || 'Choose from the list....';
 
 	const toggleDropdown = () => setIsOpen(!isOpen);
 
@@ -52,7 +54,7 @@ function Contact() {
 	const validate = () => {
 		const newErrors = {};
 
-		if (selectedOption === 'Choose from the list....')
+		if (!selectedOption || selectedOption === PLACEHOLDER)
 			newErrors.category = true;
 		if (!formData.fullName.trim()) newErrors.fullName = true;
 
@@ -98,7 +100,7 @@ function Contact() {
 						phoneNumber: '',
 						message: '',
 					});
-					setSelectedOption('Choose from the list....');
+					setSelectedOption('');
 					setErrors({});
 				},
 				() => setStatus('error')
@@ -119,12 +121,10 @@ function Contact() {
 		}
 		fetchData();
 	}, []);
-	useEffect(() => {
-		console.log(contactData);
-	}, [contactData]);
 	if (!contactData) return null; // or loading spinner
 
 	const { heroSection, locationSection } = contactData;
+	const locationName = locationSection.locationName || 'Atlanta Classical Academy';
 
 	return (
 		<div>
@@ -155,10 +155,16 @@ function Contact() {
 				<div className='max-w-[1243.406px] w-full relative lg:px-0  pb-[50px] lg:pb-[200px] pt-[60px] lg:pt-[190px] lg:pl-[120px] mx-auto'>
 					<div className='space-y-[40px] pb-[60px] px-[66px] lg:px-0 lg:pb-[120px]'>
 						<p className="max-w-[1019px] text-white text-[42px] lg:text-[64px] font-bold font-['League_Spartan'] leading-[44.5px] lg:leading-[67px]">
-							Any <br className='lg:hidden' /> Questions,{' '}
-							<br className='lg:hidden' /> Kudos, <br className='lg:hidden' />
-							Concerns <br /> or Collabs? <br className='lg:hidden' />
-							<span className='text-[#86d24a]'>Let’s Connect!</span>
+							{heroSection.mainHeadline ? (
+								renderPreTitle(heroSection.mainHeadline, 'text-[#86d24a]')
+							) : (
+								<>
+									Any <br className='lg:hidden' /> Questions,{' '}
+									<br className='lg:hidden' /> Kudos, <br className='lg:hidden' />
+									Concerns <br /> or Collabs? <br className='lg:hidden' />
+									<span className='text-[#86d24a]'>Let’s Connect!</span>
+								</>
+							)}
 						</p>
 						<p className="max-w-[958px] text-white text-[14px] lg:text-xl font-medium font-['Montserrat'] leading-[33.1px] lg:leading-[33.10px]">
 							{heroSection.description}
@@ -172,7 +178,7 @@ function Contact() {
 							{/* --- Dropdown --- */}
 							<div className='space-y-[15px] lg:space-y-[9px]'>
 								<div className="w-full px-[66px] lg:px-0  lg:max-w-[1019px] text-white text-[25px] lg:text-[38px] font-bold font-['League_Spartan'] lg:leading-[67px]">
-									How can we help you?
+									{F.prompt || 'How can we help you?'}
 								</div>
 								<div className='relative px-[48px] lg:px-0  w-full max-w-[998px]'>
 									<div
@@ -183,7 +189,7 @@ function Contact() {
 												: 'focus:ring-2 focus:ring-[#86d24a]'
 										}`}>
 										<p className="text-white text-[14.586px] lg:text-[30px] font-light font-['League_Spartan'] leading-[25px] lg:leading-[67px]">
-											{selectedOption}
+											{selectedOption || PLACEHOLDER}
 										</p>
 										<div className='w-fit h-fit lg:block hidden'>
 											<svg
@@ -235,7 +241,7 @@ function Contact() {
 							{/* --- Full Name --- */}
 							<div className='space-y-[15px]  w-full lg:space-y-[9px]'>
 								<div className="w-full px-[66px] lg:px-0  lg:max-w-[1019px] text-white text-[25px] lg:text-[38px] font-bold font-['League_Spartan'] lg:leading-[67px]">
-									Full Name
+									{F.fullNameLabel || 'Full Name'}
 								</div>
 								<div className='relative   px-[48px] lg:px-0  w-full max-w-[998px]'>
 									<input
@@ -257,7 +263,7 @@ function Contact() {
 							{/* --- Email Address --- */}
 							<div className='space-y-[15px] lg:space-y-[9px]'>
 								<div className="w-full px-[66px] lg:px-0  lg:max-w-[1019px] text-white text-[25px] lg:text-[38px] font-bold font-['League_Spartan'] lg:leading-[67px]">
-									Email Address
+									{F.emailLabel || 'Email Address'}
 								</div>
 								<div className='relative  px-[48px] lg:px-0  w-full max-w-[998px]'>
 									<input
@@ -266,7 +272,7 @@ function Contact() {
 										onKeyDown={handleKeyDown}
 										value={formData.email}
 										onChange={handleChange}
-										placeholder='My Email Address is...'
+										placeholder={F.emailPlaceholder || 'My Email Address is...'}
 										className={`w-full px-[27px] lg:px-[43px] h-[58px] lg:h-[99px] bg-[#0b3163] text-white placeholder:text-[#ffffff7b] text-[14.586px] lg:text-[30px] font-light font-['League_Spartan'] leading-[25px] lg:leading-[67px] outline-none border-none transition-all duration-300 ${
 											errors.email
 												? 'ring-2 ring-red-500'
@@ -282,7 +288,7 @@ function Contact() {
 							</div>
 							<div className='space-y-[15px] lg:space-y-[9px]'>
 								<div className="w-full px-[66px] lg:px-0  lg:max-w-[1019px] text-white text-[25px] lg:text-[38px] font-bold font-['League_Spartan'] lg:leading-[67px]">
-									Phone Number
+									{F.phoneLabel || 'Phone Number'}
 								</div>
 								<div className='relative  px-[48px] lg:px-0  w-full max-w-[998px]'>
 									<input
@@ -291,7 +297,7 @@ function Contact() {
 										onKeyDown={handleKeyDown}
 										value={formData.phoneNumber}
 										onChange={handleChange}
-										placeholder='My Phone Number is...'
+										placeholder={F.phonePlaceholder || 'My Phone Number is...'}
 										className={`w-full px-[27px] lg:px-[43px] h-[58px] lg:h-[99px] bg-[#0b3163] text-white placeholder:text-[#ffffff7b] text-[14.586px] lg:text-[30px] font-light font-['League_Spartan'] leading-[25px] lg:leading-[67px] outline-none border-none transition-all duration-300 ${
 											errors.email
 												? 'ring-2 ring-red-500'
@@ -309,7 +315,7 @@ function Contact() {
 							{/* --- Message --- */}
 							<div className='space-y-[15px] lg:space-y-[9px]'>
 								<div className="w-full px-[66px] lg:px-0  lg:max-w-[1019px] text-white text-[25px] lg:text-[38px] font-bold font-['League_Spartan'] lg:leading-[67px]">
-									Message
+									{F.messageLabel || 'Message'}
 								</div>
 								<div className='relative  px-[48px] lg:px-0  w-full max-w-[998px]'>
 									<textarea
@@ -332,7 +338,7 @@ function Contact() {
 						<button
 							type='submit'
 							className='w-[261.287px] lg:mx-0 mx-auto flex items-center justify-center h-[60.207px]    lg:ml-[9px] text-[#004AAD] text-[16px] lg:text-xl font-bold font-["Montserrat"] leading-[69.32px] tracking-[3.90px] bg-[#F8EA2B] rounded-[6px] hover:scale-[1.03] transition-transform duration-300'>
-							<p>SEND AWAY!</p>
+							<p>{F.submitText || 'SEND AWAY!'}</p>
 						</button>
 					</form>
 				</div>
@@ -388,14 +394,14 @@ function Contact() {
 						</div>
 						<div className='h-full text-center lg:text-start lg:pl-0  flex flex-col justify-center space-y-[61px]'>
 							<div className="w-full lg:block hidden  justify-center text-[#004aad] text-[38px] font-normal font-['League_Spartan'] leading-[50px]">
-								Atlanta Classical Academy
+								{locationName}
 								<br />
 								<br />
 								{locationSection.address}
 							</div>
 							<div className='w-full max-w-[303px] lg:hidden  justify-center'>
 								<span className="text-[#004aad] text-[21px] font-bold font-['Montserrat'] leading-7">
-									Atlanta Classical Academy
+									{locationName}
 									<br />
 								</span>
 								<span className="text-[#004aad] text-[21px] font-medium font-['Montserrat'] leading-7">
@@ -408,7 +414,7 @@ function Contact() {
 								target='_blank'
 								rel='noopener noreferrer'
 								className='w-full lg:mx-0 mx-auto max-w-[261.41px] flex items-center h-[60.24px] bg-[#004aad] justify-center text-white text-[17px] font-bold font-["Montserrat"] leading-[69.32px] tracking-[3.90px] rounded-[5.91px]'>
-								GET DIRECTIONs
+								{locationSection.directionsText || 'GET DIRECTIONS'}
 							</Link>
 						</div>
 					</div>

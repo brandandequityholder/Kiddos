@@ -8,9 +8,11 @@
 	},
 	"scripts": {
 		"dev": "vite",
-		"build": "vite build",
+		"build": "vite build && npm --prefix studio ci --no-audit --no-fund && npm --prefix studio run build -- ../dist/studio",
 		"lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-		"preview": "vite preview"
+		"preview": "vite preview",
+		"build:site": "vite build",
+		"studio": "npm --prefix studio run dev"
 	},
 	"dependencies": {
 		"@sanity/client": "^7.13.2",

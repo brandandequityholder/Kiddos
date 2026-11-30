@@ -20,7 +20,10 @@ import B7 from './Assets/B7.svg';
 import B8 from './Assets/B8.svg';
 import B9 from './Assets/B9.svg';
 import B10 from './Assets/B10.svg';
+import { useCms } from '../../lib/useCms';
+import { BENEFITS_QUERY, mergeCards } from '../../lib/benefitCards';
 export default function CampFeatures() {
+	const c = mergeCards(useCms(BENEFITS_QUERY));
 	return (
 		<section className=' w-full space-y-[70px]'>
 			<div className='w-full  space-x-[86px]  flex justify-center '>
@@ -36,20 +39,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Low Tech
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[0].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							High Activity!
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[0].title2}</span>
 					</div>
 
-					<p className="max-w-[252px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						At Kiddos Camp, technology takes a backseat. Campers get hands
-						dirty, create, make friends, and focus on the exciting activities
-						they want to try!
-					</p>
+					<p className="max-w-[252px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[0].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className=' mb-4'>
@@ -64,20 +59,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Highly Trained
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[1].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							& Loyal Staff
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[1].title2}</span>
 					</div>
 
-					<p className="max-w-[217.081px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						Our energetic counselors are CPR/First Aid certified and love
-						working with kids. Many return each summer, ensuring a familiar and
-						caring environment.
-					</p>
+					<p className="max-w-[217.081px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[1].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className=' mb-4'>
@@ -91,20 +78,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							A Focus
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[2].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							on Safety
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[2].title2}</span>
 					</div>
 
-					<p className="max-w-[217.081px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						We prioritize safety with a 1:15 camper ratio, CPR-certified staff,
-						first aid kits, and emergency plans. Our goal: send your kid home
-						dirty and healthy!
-					</p>
+					<p className="max-w-[217.081px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[2].text}</p>
 				</div>
 			</div>
 			<div className='w-full space-x-[55px]   flex justify-center '>
@@ -120,20 +99,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='w-[270.42px]    text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Character
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[3].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] w-full text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							& Confidence Building:
-						</span>
+						<span class="text-[#004aad] w-full text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[3].title2}</span>
 					</div>
 
-					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						Kiddos Camps focus on growth through teamwork and kindness. Whether
-						building a bridge in architecture or inviting a new friend to dance,
-						we nurture skills.
-					</p>
+					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[3].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className='  h-[121.942px]  '>
@@ -148,20 +119,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Serious Fun!
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[4].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							(Seriously!)
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[4].title2}</span>
 					</div>
 
-					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						From epic water slide Fridays to creative pep rallies and hilarious
-						games, Kiddos offers endless smiles and excitement, ensuring campers
-						come home happily exhausted!
-					</p>
+					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[4].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className='  h-[121.942px]  '>
@@ -175,20 +138,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Campers
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[5].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							Choice
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[5].title2}</span>
 					</div>
 
-					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						Kids thrive when they choose activities! Art lovers can dive in,
-						sports fans can play, and science enthusiasts can experiment—all
-						while trying new things!
-					</p>
+					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[5].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className='  h-[121.942px]  '>
@@ -202,20 +157,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Quests
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[6].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							for Big Kiddos
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[6].title2}</span>
 					</div>
 
-					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						Rising 5th and 6th graders embark on Quests—exciting projects like
-						Street Art, Cooking, Sculpting, and Parkour—giving them an
-						opportunity to challenge themselves daily!
-					</p>
+					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[6].text}</p>
 				</div>
 			</div>
 			<div className='w-full  space-x-[86px]  flex justify-center '>
@@ -232,20 +179,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Non-Stop
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[7].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							Variety
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[7].title2}</span>
 					</div>
 
-					<p className="max-w-[231px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						With 720+ activities planned, there’s no chance for boredom! Daily
-						specials, camp songs, Quests, and silly games keep things fresh and
-						fun all summer long.{' '}
-					</p>
+					<p className="max-w-[231px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[7].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className='h-[145.93px] mb-4'>
@@ -259,20 +198,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Community
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[8].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							+ Friendship
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[8].title2}</span>
 					</div>
 
-					<p className="max-w-[237px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						Our inclusive camp culture fosters friendships through team-building
-						games and activities. Campers leave feeling part of the Kiddos
-						family, embraced by kindness.
-					</p>
+					<p className="max-w-[237px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[8].text}</p>
 				</div>
 				<div className='relative space-y-[13px] text-center h-fit flex flex-col items-center'>
 					<div className='h-[145.93px] mb-4'>
@@ -286,20 +217,12 @@ export default function CampFeatures() {
 						/>
 					</div>
 					<div className='max-w-[211.42px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>
-							Convenient
-						</span>{' '}
+						<span class='text-[#75CB31] text-[26.49px] font-normal MadeGentle leading-8'>{c[9].title1}</span>{' '}
 						<br />
-						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">
-							for Parents
-						</span>
+						<span class="text-[#004aad] text-[26.49px] font-normal font-['League_Spartan'] leading-8">{c[9].title2}</span>
 					</div>
 
-					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">
-						Just drop off your child with sunscreen, a filled water bottle, and
-						a lunchbox. We handle the fun and mess, ensuring your child comes
-						home happily worn out!
-					</p>
+					<p className="max-w-[216.37px] text-[#004AAD] min-h-[48.08px] text-center justify-start  text-[15px] font-medium font-['Montserrat'] leading-[25px]">{c[9].text}</p>
 				</div>
 			</div>
 		</section>

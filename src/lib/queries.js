@@ -49,6 +49,7 @@ export const getLastSecData = () =>
     *[_type == "anythingElseSection"][0]{
         mainHeadline,
         summerTime,
+        emailLeadIn,
         contactDescription,
         availabilityText,
         secCurve,
@@ -164,11 +165,14 @@ export const getLastSecData = () =>
         mainHeadline,
         description
       },
+      form,
       locationSection{
         headline,
         description,
+        locationName,
         address,
-        mapLink
+        mapLink,
+        directionsText
       }
     }
   `;
@@ -317,7 +321,8 @@ export const getLastSecData = () =>
       policiesSection{
         Scholarshipheading,
         Cancelationheading
-      }
+      },
+      labels
     }
   `;
 

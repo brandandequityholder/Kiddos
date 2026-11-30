@@ -124,7 +124,6 @@ function DailyProg({ schedule, headline }) {
 	];
 	useEffect(() => {
 		console.log(schedule);
-		console.log(headline);
 	}, [schedule, headline]);
 	// REFS
 	const clockRef = useRef(null);
@@ -210,8 +209,16 @@ function DailyProg({ schedule, headline }) {
 			<div className='lg:max-w-[1243.406px]  py-[150px] flex lg:pl-[132px] ml-[30px] lg:space-x-[50px] w-full lg:pt-[120px] mx-auto relative'>
 				<div className='flex lg:space-x-[120px] '>
 					<p className='rotate-0 lg:block hidden [writing-mode:vertical-lr] MadeGentle text-[71px] leading-[75px] font-extrabold'>
-						<span className='text-[#004AAD]'>AT KIDDOS CAMP</span> <br />
-						<span className='text-[#75CB31]'>A DAY IN THE LIFE</span>
+						{(() => {
+							// CMS headline: "line one <br> line two" (any stray tags are ignored)
+							const lines = (headline || '').split(/<br\s*\/?>/i).map((l) => l.replace(/<[^>]*>/g, '').trim()).filter(Boolean);
+							return (
+								<>
+									<span className='text-[#004AAD]'>{lines[0] || 'AT KIDDOS CAMP'}</span> <br />
+									<span className='text-[#75CB31]'>{lines[1] || 'A DAY IN THE LIFE'}</span>
+								</>
+							);
+						})()}
 					</p>
 
 					<div className='relative z-20  w-[80px] lg:w-[142px]'>

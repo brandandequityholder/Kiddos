@@ -111,7 +111,12 @@ function AnythingElse() {
 		contactDescription,
 		phoneLink,
 		summerTime,
+		contactUsLink,
+		emailLeadIn,
 	} = data;
+	const contactText = contactUsLink?.linkText || 'Contact Us';
+	const contactTo = contactUsLink?.urlSlug || '/contact';
+	const leadIn = emailLeadIn || 'page or email us at';
 
 	return (
 		<section className='  relative z-30 '>
@@ -131,11 +136,11 @@ function AnythingElse() {
 							{contactDescription}{' '}
 						</span>
 						<span class="text-[#004aad] text-[30px] font-[650] font-['Montserrat'] leading-[50px]">
-							<Link to={'/contact'}>Contact Us</Link>
+							<Link to={contactTo}>{contactText}</Link>
 						</span>
 						<span class="text-[#004aad] text-[30px] font-normal font-['Montserrat'] leading-[50px]">
 							{' '}
-							page or email us at{' '}
+							{leadIn}{' '}
 						</span>
 						<span class="text-[#004aad] text-[30px] font-[650] font-['Montserrat'] leading-[50px]">
 							<Link href={emailLink.url}>{emailLink.linkText}</Link>
@@ -154,38 +159,32 @@ function AnythingElse() {
 				</div>
 				<div className='space-y-[32px] max-w-[334px] bg-[#f8ea2b]  lg:hidden  pb-[49px]  w-full mx-auto'>
 					<p className=' max-w-[312px] justify-center text-[#004aad] text-[45px] font-normal MadeGentle leading-[50px]'>
-						Anything Else?
+						{mainHeadline}
 					</p>
 
 					<p className='  justify-start'>
 						<span class="text-[#004aad] text-[15px] font-medium font-['Montserrat'] leading-[33.10px]">
-							If you need to reach us at any time about anything regarding
-							enrollment, your existing camper in our camp, financial
-							information or anything else, reach out via our{' '}
+							{contactDescription}{' '}
 						</span>
 						<span class="text-[#004aad] text-[15px] font-extrabold font-['Montserrat'] leading-[33.10px]">
-							<Link to={'/contact'}>Contact Us</Link>{' '}
+							<Link to={contactTo}>{contactText}</Link>{' '}
 						</span>
 						<span class="text-[#004aad] text-[15px] font-medium font-['Montserrat'] leading-[33.10px]">
-							page or email us at{' '}
+							{leadIn}{' '}
 						</span>
 						<span class="text-[#004aad] text-[15px] font-extrabold font-['Montserrat'] leading-[33.10px]">
-							<Link href='mailto:Info@kiddosatlanta.com'>
-								Info@kiddosatlanta.com
-							</Link>
+							<Link href={emailLink.url}>{emailLink.linkText}</Link>
 						</span>
 						<br />
 						<br />
 						<span class="text-[#004aad] text-[15px] font-medium font-['Montserrat'] leading-[33.10px]">
-							During the school year we are available Monday- Friday from
-							10am-6pm when school is in session via txt or phone call at{' '}
+							{availabilityText}
 						</span>
 						<span class="text-[#004aad] text-[15px] font-bold font-['Montserrat'] leading-[33.10px]">
-							<Link href='tel:4049553184'>404.955.3184</Link>.
+							<Link href={phoneLink.url}>{phoneLink.linkText}</Link>
 						</span>
 						<span class="text-[#004aad] text-[15px] font-medium font-['Montserrat'] leading-[33.10px]">
-							{' '}
-							During the summer from 7:30am-6pm
+							{summerTime}
 							<br />
 						</span>
 					</p>

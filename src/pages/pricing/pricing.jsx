@@ -22,6 +22,7 @@ import AnythingElse from '../../components/AnythingElse';
 import { Four, One, Three, Two } from './Assets/icons';
 import { useState, useEffect } from 'react';
 import { getPricingPageData } from '../../lib/queries';
+import removeBr from '../../utils/removeBar';
 import renderPreTitle from '../../utils/renderPreTitle';
 function Pricing() {
 	const [data, setData] = useState(null);
@@ -588,6 +589,7 @@ function Pricing() {
 		policiesSection,
 		discountsSection,
 	} = data;
+	const L = data.labels || {};
 
 	return (
 		<div>
@@ -690,7 +692,7 @@ function Pricing() {
 						</p>
 					</div>
 					<div className="w-[345px] lg:hidden h-[200px] justify-start text-[#004aad] text-[50px] font-bold font-['League_Spartan'] leading-[44.50px]">
-						Camp Rate & Registration Information
+						{heroSection.headline ? removeBr(heroSection.headline) : 'Camp Rate & Registration Information'}
 					</div>
 
 					<div className=' lg:hidden'>
@@ -726,11 +728,17 @@ function Pricing() {
 			<section className='bg-[#F8FBFF]'>
 				<div className='max-w-[1243.406px] space-y-[100px]  w-full relative lg:px-[126px] px-[40px] pb-[50px]  mx-auto'>
 					<p className='w-full text-[#004aad] text-[40px] lg:text-[63px] font-normal MadeGentle leading-[42px] lg:leading-[58.72px] max-w-[1037px] justify-center'>
-						Enrollment in
-						<span class='text-[#75CB31] text-[40px] lg:text-[63px] font-normal MadeGentle leading-[42px] lg:leading-[58.72px]'>
-							{' '}
-							5 Easy Steps!
-						</span>
+						{L.stepsHeading ? (
+							renderPreTitle(L.stepsHeading, 'text-[#75CB31]')
+						) : (
+							<>
+								Enrollment in
+								<span class='text-[#75CB31] text-[40px] lg:text-[63px] font-normal MadeGentle leading-[42px] lg:leading-[58.72px]'>
+									{' '}
+									5 Easy Steps!
+								</span>
+							</>
+						)}
 					</p>
 					<div className='space-y-[120px] lg:space-y-[30px]'>
 						{steps.map((el) => (
@@ -756,18 +764,20 @@ function Pricing() {
 					</div>
 				</div>
 				<div className='max-w-[1243.406px] space-y-[50px]  w-full relative pt-[50px] lg:pt-[100px] lg:px-[126px] px-[40px] pb-[50px]  mx-auto'>
-					<div className='w-full lg:w-[1037px]  text-center justify-center'>
-						<span class='text-[#75CB31] text-[40px] lg:text-[63px] font-normal MadeGentle leading-[42px] lg:leading-[58.72px]'>
-							Summer Camp Rates, <br />
-						</span>
-						<span class='text-[#004aad] text-[40px] lg:text-[63px] font-normal MadeGentle leading-[42px] lg:leading-[58.72px]'>
-							Fees & Discounts
-						</span>
+					<div className='w-full lg:w-[1037px]  text-center justify-center text-[#004aad] text-[40px] lg:text-[63px] font-normal MadeGentle leading-[42px] lg:leading-[58.72px]'>
+						{ratesSection.heading ? (
+							renderPreTitle(ratesSection.heading, 'text-[#75CB31]')
+						) : (
+							<>
+								<span class='text-[#75CB31]'>Summer Camp Rates, <br /></span>
+								<span class='text-[#004aad]'>Fees & Discounts</span>
+							</>
+						)}
 					</div>
 					<div className=' lg:max-w-[819.69px] min-h-[100px] mx-auto  border-[0.80px] border-[#75CB31]'>
 						<div className='border-b-[0.80px] items-start lg:items-center lg:space-y-0 space-y-[10px] justify-between lg:flex-row flex flex-col pl-[15px] lg:py-0 py-[20px] lg:px-[40.86px]  min-h-[84.851px] w-full border-[#75CB31]'>
 							<div className=' justify-center  w-full lg:w-[391px]  text-[#004AAD] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[34.42px]'>
-								Base Rate:{' '}
+								{L.baseRateLabel || 'Base Rate:'}{' '}
 							</div>
 							<div className='justify-center text-[#75CB31] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[23px] lg:leading-[34.42px]'>
 								{ratesSection.baseRate || <>$275.00 / Per Week</>}
@@ -775,7 +785,7 @@ function Pricing() {
 						</div>
 						<div className='border-b-[0.80px] items-start lg:items-center lg:space-y-0 space-y-[10px] justify-between lg:flex-row flex flex-col pl-[15px] lg:py-0 py-[20px] lg:px-[40.86px]  min-h-[84.851px] w-full border-[#75CB31]'>
 							<div className=' justify-center  w-full lg:w-[391px]  text-[#004aad] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[34.42px]'>
-								One Time Deposit:
+								{L.depositLabel || 'One Time Deposit:'}
 							</div>
 							<div className='justify-center text-[#75CB31] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[23px] lg:leading-[34.42px]'>
 								{ratesSection.deposit || <> $75/ Per Camper</>}
@@ -783,7 +793,7 @@ function Pricing() {
 						</div>
 						<div className='border-b-[0.80px] items-start lg:items-center lg:space-y-0 space-y-[10px] justify-between lg:flex-row flex flex-col pl-[15px] lg:py-0 py-[20px] lg:px-[40.86px]  min-h-[84.851px] w-full border-[#75CB31]'>
 							<div className=' justify-center   text-[#004aad] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[28px] lg:leading-[34.42px]'>
-								Pay Schedule:
+								{L.payScheduleLabel || 'Pay Schedule:'}
 							</div>
 							<div className='justify-center text-[#75CB31] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[23px] lg:leading-[34.42px]'>
 								{ratesSection.paySchedule || (
@@ -810,7 +820,7 @@ function Pricing() {
 						</div>
 						<div className='border-b-[0.80px] items-center lg:space-y-0 space-y-[10px] lg:flex-row flex flex-col  lg:pr-0 px-[15px] pl-[15px] lg:py-0 py-[20px] lg:pl-[40.86px]  min-h-[84.851px] w-full border-[#75CB31]'>
 							<div className=' justify-center  text-[#004aad] text-[24px] lg:text-[31.64px] font-normal MadeGentle leading-[34.42px]'>
-								Other Add-Ons & Discounts
+								{L.addonsHeading || 'Other Add-Ons & Discounts'}
 							</div>
 						</div>
 						<div className='border-b-[0.80px]  flex  items-center lg:p-0 p-[15px]   min-h-[84.851px] w-full border-[#75CB31]'>
@@ -870,7 +880,7 @@ function Pricing() {
 										rel='noopener noreferrer'
 										to='https://kiddosatlanta.reg.eleyo.com/child-care/1/kiddos-summer'
 										className='w-[140px] relative z-30 flex items-center justify-center lg:w-[165.87px] h-[38.22px] justify-center text-white text-[11px] lg:text-[13.18px] font-bold font-["Montserrat"] leading-[29.77px] tracking-widest bg-[#75CB31] rounded-[6px]'>
-										ENROLL NOW
+										{L.enrollCta || 'ENROLL NOW'}
 									</Link>
 								</div>
 								<div className='h-[250px] pt-[100px] lg:pt-0 lg:h-[212.93px]  lg:text-start text-center relative flex flex-col justify-center  lg:pl-[34.42px] w-full'>
@@ -1040,12 +1050,12 @@ function Pricing() {
 						</div>
 						<div className='border-b-[0.80px] items-center justify-between lg:flex-row flex-col flex px-[15px] lg:py-0 py-[20px] space-y-[15px] lg:space-y-0 lg:px-[40.86px]  min-h-[84.851px] w-full border-[#75CB31]'>
 							<div className=' justify-center    text-[#004aad] text-[26px] lg:text-[31.64px] font-normal MadeGentle leading-[28px] leading-[26px] lg:leading-[34.42px]'>
-								Scholarships
+								{L.scholarshipsHeading || 'Scholarships'}
 							</div>
 							<Link
 								to={'/SCHEDULE'}
 								className='w-[276.97px] flex items-center h-[38.42px] bg-[#75CB31] justify-center text-white text-[13.184px] font-[600] font-["Montserrat"] leading-[29.77px] tracking-[1.676px] rounded-md'>
-								APPLY FOR A SCHOLARSHIP
+								{L.scholarshipCta || 'APPLY FOR A SCHOLARSHIP'}
 							</Link>
 						</div>
 						<div className='border-b-[0.80px] items-center flex px-[30.86px] py-[20px]  min-h-[84.851px] w-full border-[#75CB31]'>
@@ -1079,7 +1089,7 @@ function Pricing() {
 						</div>
 						<div className='border-b-[0.80px] items-center  flex px-[40.86px]  min-h-[84.851px] w-full border-[#75CB31]'>
 							<div className=' justify-center    text-[#004aad] text-[31.64px] font-normal MadeGentle leading-[34.42px]'>
-								Cancelation Policy
+								{L.cancelationHeading || 'Cancelation Policy'}
 							</div>
 						</div>
 						<div className=' items-center flex px-[30.86px] py-[20px]  min-h-[84.851px] w-full border-[#75CB31]'>
