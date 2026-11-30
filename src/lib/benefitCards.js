@@ -1,3 +1,15 @@
+/**
+ * Default icons live in the components (B1…B10). A card keeps its own icon by _key
+ * (`card1`…`card10`, the keys the Studio seeds), so reordering or hiding cards never
+ * separates a card from its drawing. A card added later shows the uploaded icon, or the
+ * drawing of the position it lands in if none was uploaded.
+ */
+export const iconFor = (card, icons, slotIndex) => {
+  if (card.iconUrl) return card.iconUrl
+  const m = /^card(\d+)$/.exec(card._key || '')
+  return (m && icons[+m[1] - 1]) || icons[slotIndex] || icons[0]
+}
+
 /** Default copy for the ten "What Makes Kiddos Camp the Best" cards (editable in Sanity → Benefit Cards). */
 export const BENEFIT_CARDS = [
   { title1: 'Low Tech', title2: 'High Activity!', text: 'At Kiddos Camp, technology takes a backseat. Campers get hands dirty, create, make friends, and focus on the exciting activities they want to try!' },
@@ -12,10 +24,15 @@ export const BENEFIT_CARDS = [
   { title1: 'Convenient', title2: 'for Parents', text: 'Just drop off your child with sunscreen, a filled water bottle, and a lunchbox. We handle the fun and mess, ensuring your child comes home happily worn out!' },
 ]
 
-export const BENEFITS_QUERY = `*[_type == "benefitsSection"][0]{ cards[]{ title1, title2, text } }`
+export const BENEFITS_QUERY = `*[_type == "benefitsSection"][0]{ cards[]{ _key, title1, title2, text, hidden, "iconUrl": icon.asset->url } }`
 
-/** Merge CMS cards over the defaults by position, so a half-filled CMS list still renders ten cards. */
+/**
+ * Cards from the CMS, in CMS order. Until the Benefit Cards document is published the ten
+ * defaults are used. A card left blank in the CMS falls back to the default at that position.
+ * `hidden` cards are kept here and filtered out by the components.
+ */
 export function mergeCards(cms) {
-  const cards = cms?.cards || []
-  return BENEFIT_CARDS.map((d, i) => ({ ...d, ...Object.fromEntries(Object.entries(cards[i] || {}).filter(([, v]) => v)) }))
+  const cards = cms?.cards
+  if (!cards?.length) return BENEFIT_CARDS.map((d, i) => ({ ...d, _key: `card${i + 1}` }))
+  return cards.map((c, i) => ({ ...(BENEFIT_CARDS[i] || {}), ...Object.fromEntries(Object.entries(c).filter(([, v]) => v !== null && v !== undefined && v !== '')) }))
 }

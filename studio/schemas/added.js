@@ -4,7 +4,7 @@
  * you edit it.
  */
 import { defineField } from 'sanity'
-import { str, text, url, singleton, stringList } from './shared'
+import { str, text, url, image, singleton, stringList } from './shared'
 
 export const BENEFIT_CARDS = [
   { title1: 'Low Tech', title2: 'High Activity!', text: 'At Kiddos Camp, technology takes a backseat. Campers get hands dirty, create, make friends, and focus on the exciting activities they want to try!' },
@@ -22,12 +22,18 @@ export const BENEFIT_CARDS = [
 export const benefitsSection = singleton('benefitsSection', 'Benefit Cards (Home)', [
   defineField({
     name: 'cards', title: 'The ten "What Makes Kiddos Camp the Best" cards', type: 'array',
-    description: 'Exactly ten cards fill the layout; the icons and blob artwork are fixed per position. Each card has a green first line, a blue second line and a short paragraph.',
+    description: 'Up to ten cards show (3 / 4 / 3 on desktop). Drag to reorder. Each position has its own default icon and blob artwork; upload an icon to replace the default. Turn on "Hide" to take a card off the site without deleting it.',
     validation: (R) => R.max(10),
     of: [{
       type: 'object', name: 'card',
-      fields: [str('title1', 'Title line 1 (green)'), str('title2', 'Title line 2 (blue)'), text('text', 'Paragraph', { rows: 3 })],
-      preview: { select: { title: 'title1', subtitle: 'title2' } },
+      fields: [
+        str('title1', 'Title line 1 (green)'),
+        str('title2', 'Title line 2 (blue)'),
+        text('text', 'Paragraph', { rows: 3 }),
+        image('icon', 'Icon', { description: 'Optional. SVG or PNG with a transparent background, roughly square. Leave empty to keep the default drawing for this position.' }),
+        defineField({ name: 'hidden', title: 'Hide this card', type: 'boolean', initialValue: false, description: 'Hidden cards stay here but do not show on the site.' }),
+      ],
+      preview: { select: { title: 'title1', subtitle: 'title2', hidden: 'hidden', media: 'icon' }, prepare: ({ title, subtitle, hidden, media }) => ({ title: hidden ? `(hidden) ${title}` : title, subtitle, media }) },
     }],
   }),
 ], { initialValue: { cards: BENEFIT_CARDS.map((c, i) => ({ _key: `card${i + 1}`, _type: 'card', ...c })) } })

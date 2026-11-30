@@ -21,9 +21,11 @@ import B8 from './Assets/B8.svg';
 import B9 from './Assets/B9.svg';
 import B10 from './Assets/B10.svg';
 import { useCms } from '../../lib/useCms';
-import { BENEFITS_QUERY, mergeCards } from '../../lib/benefitCards';
+import { BENEFITS_QUERY, mergeCards, iconFor } from '../../lib/benefitCards';
+
+const ICONS = [B1, B2, B3, B4, B5, B6, B10, B7, B8, B9];
 export default function CampFeaturesMob() {
-	const cards = mergeCards(useCms(BENEFITS_QUERY));
+	const cards = mergeCards(useCms(BENEFITS_QUERY)).filter((c) => !c.hidden);
 	const features = [
 		{
 			img: B1,
@@ -76,7 +78,7 @@ export default function CampFeaturesMob() {
 			blob: BlobNineMb,
 			pos: '-right-[70px] top-[80px]',
 		},
-	].map((f, i) => ({ ...f, ...cards[i] }));
+	].map((f, i) => (cards[i] ? { ...f, ...cards[i], icon: iconFor(cards[i], ICONS, i) } : null)).filter(Boolean);
 
 	return (
 		<section className='space-y-[70px]'>
@@ -93,9 +95,10 @@ export default function CampFeaturesMob() {
 									{f.blob}
 								</div>
 								<img
-									src={f.img}
+									src={f.icon}
 									alt=''
 									draggable={false}
+									className={f.iconUrl ? 'h-[108px] w-auto' : undefined}
 								/>
 							</div>
 
